@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Staff Order Portal</title>
+</head>
+<body>
+    <h1>Customer Orders</h1>
+    {% if service_unavailable %}
+    <p role="alert">Order service is temporarily unavailable.</p>
+    {% else %}
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Total</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order.id }}</td>
+                <td>{{ order.customer }}</td>
+                <td>{{ order.total }}</td>
+                <td>{{ order.status }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No orders found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+    <p><a href="{% url 'employee-list' %}">Back to employees</a></p>
+</body>
+</html>
